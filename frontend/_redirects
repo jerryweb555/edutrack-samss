@@ -1,0 +1,8 @@
+# Support FastAPI's /static/* asset paths on Netlify Drop / static hosting
+/static/*  /:splat  200
+
+# Optional same-origin API proxy (replace URL with your hosted FastAPI backend)
+# /api/*  https://your-backend.example.com/api/:splat  200!
+
+# SPA fallback
+/*  /index.html  200

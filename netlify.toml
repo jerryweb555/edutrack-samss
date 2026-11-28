@@ -1,0 +1,19 @@
+[build]
+  publish = "frontend"
+  command = """
+    if [ -n "$API_BASE_URL" ]; then
+      printf 'window.__EDUTRACK_CONFIG__ = { API_BASE: "%s" };\n' "$API_BASE_URL" > frontend/js/config.js
+    fi
+  """
+
+# Support FastAPI's /static/* asset paths when publishing frontend/ directly
+[[redirects]]
+  from = "/static/*"
+  to = "/:splat"
+  status = 200
+
+# SPA fallback
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
